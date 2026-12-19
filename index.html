@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10142c">
-<meta name="description" content="麻雀クエスト R1.3。牌の読み方から実戦まで学ぶ、オフライン対応の四麻・三麻対応の麻雀学習RPG。">
-<title>麻雀クエスト R1.3</title>
+<meta name="description" content="麻雀クエスト R1.3.1。牌の読み方から実戦まで学ぶ、オフライン対応の四麻・三麻対応の麻雀学習RPG。">
+<title>麻雀クエスト R1.3.1</title>
 <style>:root{color-scheme:dark;--bg:#0d1026;--card:#1c223f;--line:#394266;--gold:#ffda82;--pale:#f8f4e9;--mint:#79e6ca;--dim:#b9c2dc;--tw:42px}
 *{box-sizing:border-box}html{background:var(--bg);scroll-padding-top:15px}body{margin:0;min-height:100vh;color:var(--pale);font:500 16px/1.7 "Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:radial-gradient(ellipse at 50% 30%,#23284b55,transparent 73%),radial-gradient(#474f805c .8px,transparent 1px) 5px 7px/57px 53px,radial-gradient(#9995ef35 .65px,transparent 1px) 6px 16px/83px 71px;overflow-wrap:anywhere}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .16s,filter .16s,border-color .16s}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #88ebff;outline-offset:3px}
@@ -814,6 +814,90 @@ h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{font-weight:800}h1,h2,h3{line-height:1.38;
  .waypoint small .ic{width:9px;height:9px}
  .world0:has(#pin7[aria-pressed=true]) .walkers.highStep:not(.freeStep){translate:-11% 40%}
 }
+
+
+/* A rack fits its own panel. Keep the drawn tile in the same place throughout a turn. */
+.cp-rack,.rackPick,.tray .hand,.tray.winning,.lcRack .lcTiles,.lcRack .lcGroups,
+.lcRack .lcMeld>span,.cp-finalhand,.turnHand,.example .hand{
+  flex-wrap:nowrap;max-width:none;min-width:0;gap:1px
+}
+.cp-rack,.rackPick,.tray:not(.few),.lcRack,.cp-finalhand,.turnHand,.example .hand,.b-long,.option .hand:has(.t:nth-child(6)){
+  touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+.cp-rack,.rackPick,.tray.winning,.lcRack,.cp-finalhand,.turnHand{
+  container-type:inline-size
+}
+.cp-rack{gap:1px;margin-bottom:10px}
+.cp-rack button{--tw:min(58px,calc((98.6cqw - 14px)/14));min-height:46px;flex:none}
+.cp-rack .cp-drawn{margin-left:1.4cqw}
+.cp-rack button:is(.cp-recommend,.cp-glint,[aria-pressed=true]){box-shadow:none}
+.cp-rack .cp-glint:not([aria-pressed=true]):not(.cp-recommend){box-shadow:none}
+.cp-rack .cp-glint .t{outline:1px solid #ffcd45;box-shadow:0 3px #bb7735,0 0 8px #ffcb2a77}
+.cp-rack .cp-recommend .t{outline:2px solid var(--cp-jade);box-shadow:0 3px #0f967b,0 0 12px #78f0cc94;z-index:1}
+.cp-rack button[aria-pressed=true] .t{outline:2px solid #ffce54;box-shadow:0 3px #bc862a,0 0 12px #ffc15a88;z-index:2}
+.cp-advice:has(.chosenFace){display:flex;align-items:center;gap:10px;justify-content:center}
+.chosenFace,#selectedTxt{--tw:36px}
+.chosenFace{padding-bottom:5px}
+.rackPick+.submitline #selectedTxt{display:flex;align-items:center;gap:8px;min-height:54px}
+.rackPick .pickTile{--tw:min(47px,calc((100cqw - 14px)/14));flex:none;min-height:40px}
+.rackPick .pickTile:is([aria-pressed=true],.reveal,.right,.wrong) .t{outline-width:2px;z-index:1}
+.tray:not(.winning,.few)>.hand>.t,.example .hand>.t{flex:0 1 var(--tw);min-width:0}
+.tray:not(.winning,.few)>.hand{--tw:47px;width:100%}
+.example .hand{width:100%}
+/* One pixel between tiles, four extra pixels between groups. Kans add real slots. */
+.tray.winning,.lcRack,.cp-finalhand{gap:5px}
+.tray.winning>div,.lcRack>:is(.lcTiles,.lcGroups),.cp-finalhand>*,.turnHand>*,#mq-book .b-row.b-long>span{
+  --tw:min(var(--cap,41px),calc((100cqw - var(--n)*1px - var(--sets)*4px)/var(--n)));
+  flex:none
+}
+.tray.winning>div:first-child{width:auto}
+.tray.winning .hand{max-width:none}
+.tray.winning .winningTile{margin-left:0}
+.winningTile small{left:auto;right:0;transform:none}
+.lcRack{display:flex;align-items:center;justify-content:center;min-height:82px;--cap:36px}
+.lcRack .lcTiles{max-width:none;margin:0}
+.lcRack .lcTile,.lcRack .lcMeld{padding:0;min-height:46px;justify-content:center}
+.lcRack .lcMeld,.cp-finalhand .cp-open{position:relative}
+.lcRack .lcMeld small,.cp-finalhand .cp-open small{position:absolute;top:-17px;white-space:nowrap;font-size:11px}
+.lcRack:has(.lcMeld){padding-top:21px}
+.lcRack .lcGroups{gap:5px}
+.lcRack .lcWin .t{outline-width:2px;z-index:1}
+.cp-finalhand{--cap:40px}
+.cp-finalhand .cp-open{justify-content:center}
+.cp-finalhand:has(small){margin-top:25px}
+.cp-finalhand>.t{outline:2px solid var(--gold)}
+.cp-finalhand+.cp-kitas{--tw:20px;padding:2px 0 6px}
+.turnHand{--cap:29px}
+.turnHand>span:not(.t){display:flex;gap:1px;margin-left:4px}
+@media(max-width:680px){
+ #app.wrap:has(.cp-game,.quizCard,.labCalc){width:calc(100% - 12px)}
+ .quizCard :is(.tray:not(.few),.rackPick){margin-inline:-7px;padding-inline:4px}
+ .quizCard .tray.winning{padding-block:26px 10px}
+ .cp-rack{margin:0 -1px 5px}
+ .cp-advice{min-height:53px}
+ .cp-desk{padding-top:10px}
+ .rackPick{padding-block:12px 7px}
+ .lcRack{min-height:74px}
+ .cp-rack .t,.rackPick .t,.tray:not(.few) .t,.lcRack .t,.cp-finalhand .t,.example .hand .t,.turnHand .t{border-width:0}
+}
+
+.tileLens{
+  --tw:48px;position:fixed;z-index:30000;width:70px;height:103px;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:#171c39;border:2px solid var(--gold);border-radius:11px;
+  box-shadow:0 4px 16px #05071bbc;font-size:13px;font-weight:800;line-height:1.1;color:#ffe4a7
+}
+.t.underFinger{z-index:3;outline:2px solid #ffda6f!important;filter:brightness(1.08)}
+
+
+.option .hand:has(.t:nth-child(6)){min-width:0;flex-wrap:nowrap;gap:1px}
+.option .hand:has(.t:nth-child(6))>.t{min-width:0;flex:0 1 var(--tw)}
+#mq-book .b-row.b-long{container-type:inline-size;--cap:30px;gap:5px;flex-wrap:nowrap;width:100%}
+#mq-book .b-row.b-long>span{gap:1px;flex-wrap:nowrap}
+@media(max-width:680px){#mq-book .b-long .t,.option .hand:has(.t:nth-child(6)) .t{border-width:0}}
+
+.choices:not(.compact){grid-template-columns:minmax(0,1fr)}
+.choices .option{min-width:0}
 
 </style>
 </head>
@@ -2486,7 +2570,10 @@ const Book=(()=>{
   ];
   const spell=t=>t<27?['イー','リャン','サン','スー','ウー','ロー','チー','パー','キュー'][t%9]:['トン','ナン','シャー','ペー','ハク','ハツ','チュン'][t-27];
   const text=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・]/g,'').replaceAll('發','発').replaceAll('幺','么').replaceAll('滿','満').replaceAll('万','萬');
-  const row=s=>'<div class="b-row">'+s.split(' ').map(a=>'<span>'+MJ.parse(a).map(tile).join('')+'</span>').join('')+'</div>';
+  const row=s=>{
+    const sets=s.split(' ').map(a=>MJ.parse(a)),size=sets.reduce((n,a)=>n+a.length,0);
+    return `<div class="b-row${size>=8?' b-long':''}" style="--n:${size};--sets:${sets.length-1}">`+sets.map(a=>'<span>'+a.map(tile).join('')+'</span>').join('')+'</div>';
+  };
   const article=(name,kana,body,badge='')=>'<div class="b-card"><div class="b-label"><strong>'+name+'</strong><small>'+kana+'</small>'+badge+'</div>'+body+'</div>';
   const note=s=>'<p class="b-note">'+s+'</p>';
   const group=html=>'<div class="b-cards">'+html+'</div>';
@@ -3337,6 +3424,7 @@ const CPU = (()=>{
       if(info.rows.some(a=>canReach(0,a)))action+=button(s.reachMode?'リーチ取消':'リーチ','reach',0,s.reachMode?'':'cp-hot');
       action+=button(p.reach?'ツモ切り':s.selected<0?'牌を選ぼう':tileName(p.h[s.selected],p.red[s.selected])+(s.reachMode?'でリーチ':'を切る'),'discard',0,'gold',!p.reach&&s.selected<0);
       text=advice(info,opts);
+      if(s.selected>=0)text='<span class="chosenFace" aria-hidden="true">'+tile(p.h[s.selected],p.red[s.selected])+'</span><span>'+text+'</span>';
     }else{
       text=s.turn?'他家の手番を自動で進行中…':'リーチ中のためツモ切りします。';
       const w=E.waits(s.turn?p.h:p.h.slice(0,-1),p.m,p.kita);
@@ -3348,12 +3436,16 @@ const CPU = (()=>{
        <div class="cp-advice">${text}</div><div class="cp-actions">${action}</div>
        </div></div>`;
   }
+  function finalHand(p,h,win=''){
+    const size=h.length+p.m.reduce((n,m)=>n+m.tiles.length,0)+(win?1:0);
+    return `<div class="cp-finalhand" style="--n:${size};--sets:${p.m.length+(win?1:0)}">${group(h,p.red)}${p.m.map(o=>`<span class="cp-open">${o.open?'':'<small>暗槓</small>'}${tiles(o.tiles,o.red)}</span>`).join('')}${win}</div>${p.kita?`<div class="cp-kitas">抜き北　${tiles(Array(p.kita).fill(30))}</div>`:''}`;
+  }
   function results(){
     const r=s.result;
     let text='';
     if(r.score){
       const a=r.score,p=player(r.i),tsumo=r.i===r.from,h=tsumo?p.h.slice(0,-1):p.h;
-      text=`${a.han>=13&&typeof sprite==='function'?`<div class="legend"><div>${sprite(8,94)}<b>${a.limit}</b></div></div>`:''}<div class="cp-finalhand">${group(h,p.red)}${melds(r.i)} ${tile(r.t,r.red)}</div>
+      text=`${a.han>=13&&typeof sprite==='function'?`<div class="legend"><div>${sprite(8,94)}<b>${a.limit}</b></div></div>`:''}${finalHand(p,h,tile(r.t,r.red))}
         <div class="cp-points">${a.yakuman?'':a.han+'翻 '+a.fu+'符　'}${a.limit||''} <strong>${num(a.total)}点</strong></div>
         <p>${a.yaku.map(y=>y.name+(a.yakuman?'':' '+y.han+'翻')).join('　/　')}</p>
         <div class="cp-bonus">ドラ表示 ${doraGroup(false)} → ドラ ${group(doraTiles())} ${p.reach?'裏表示 '+doraGroup(true)+' → 裏ドラ '+group(ura().map(t=>E.dora(t))):''}</div>
@@ -3363,7 +3455,7 @@ const CPU = (()=>{
         ${a.details?.length?`<details><summary>符の内訳</summary>${a.details.join('　')}</details>`:''}`;
     }else if(!r.abort){
       text=`<p>テンパイ　${r.ready.map(i=>names[i]).join('・')||'なし'}</p>`
-        +r.ready.map(i=>`<div class="cp-finalhand">${names[i]}${group(player(i).h,player(i).red)}${melds(i)}</div><p>待ち　${nameList(E.waits(player(i).h,player(i).m,player(i).kita))}</p>`).join('');
+        +r.ready.map(i=>`<b>${names[i]}</b>${finalHand(player(i),player(i).h)}<p>待ち　${nameList(E.waits(player(i).h,player(i).m,player(i).kita))}</p>`).join('');
     }else text='<p>途中流局です。親は変わらず、本場が増えます。</p>';
     return `<section class="cp-results panel"><div class="cp-caption">${roundTitle()}　${s.honba}本場　${r.end?'対局終了':r.repeat?'親の連荘':'親交代'}</div>
       <h2>${r.title}</h2>${text}
@@ -3387,7 +3479,7 @@ const CPU = (()=>{
        <p>ツモ損あり。空席の子の分は受け取らない。たとえば子の満貫ならロンは8,000点、ツモは親4,000点＋子2,000点の計6,000点じゃ。</p>`:''}
       ${ruleset.festival?'<h3>役満祭</h3><p>配牌13枚のうち、各家に別の役満の材料を８〜10枚用意するぞ。残り３〜５枚もその後のツモも無作為じゃ。通常の役も有効で、狙う役を途中で変えてもよいぞ。</p>':''}
       <h3>打牌とアガリ</h3>
-      <p>手牌を押して選び、同じ牌をもう一度押すか「切る」を押すと捨てられるぞ。離れた右端が今引いたツモ牌。ツモは自分で引いた牌、ロンは相手が切った牌でアガることじゃ。アガリには役が必要じゃぞ。</p>
+      <p>手牌を押して選び、同じ牌をもう一度押すか「切る」を押すと捨てられるぞ。スマホは手牌を左右になぞると拡大できるぞ。指を離すと牌を選べるので、確認してから切るのじゃ。</p><p>離れた右端が今引いたツモ牌。ツモは自分で引いた牌、ロンは相手が切った牌でアガることじゃ。アガリには役が必要じゃぞ。</p>
       <p>テンパイしたら「リーチ」→ 宣言牌の順に選択じゃ。宣言には千点、鳴いていない手、残り山が${seats()}枚以上必要。リーチ後は原則、自動でツモ切りするぞ。</p>
       <h3>河と鳴き</h3>
       <p>横向きで赤い印のある牌がリーチ宣言牌。その後に同じ人が切った牌はその右か次の段に並ぶぞ。色の薄い捨て牌は誰かが鳴いた牌。${three?'ポンとカンはどちらの相手からもできる。同じ牌をすぐ切る食い替えは禁止じゃ。':'チーは左の上家から、ポンとカンは全員からできるぞ。同じ牌やチーで入れ替わる筋の牌をすぐ切る食い替えは禁止じゃ。'}</p>
@@ -3482,7 +3574,7 @@ const enemy=i=>i%10===9?[4,7,8][Math.floor(i/10)]:1+(i%10+Math.floor(i/10)*2)%6;
 function setBody(html){app.innerHTML=html}
 function nav(){
  $('nav').innerHTML=`<div class="wrap navrow">
- <button class="brand" onclick="go('home')" aria-label="麻雀クエスト ホーム"><span class="brandMark">${tile(32)}${tile(33)}</span><strong>麻雀クエスト</strong><small>R1.3</small></button>
+ <button class="brand" onclick="go('home')" aria-label="麻雀クエスト ホーム"><span class="brandMark">${tile(32)}${tile(33)}</span><strong>麻雀クエスト</strong><small>R1.3.1</small></button>
  <nav><button onclick="Book.open()" aria-label="麻雀図鑑">${icon('book',22)}<span>図鑑</span></button>
  <button onclick="go('stats')" aria-label="学習記録">${icon('cup',22)}<span><span class="longnav">学習</span>記録</span>${S.miss.length?'<i class="dot"></i>':''}</button>
  <i class="vline"></i>
@@ -3651,7 +3743,7 @@ function tableView(q,fb){
 }
 function racks(q){
  if(!q.hand?.length)return '';
- if(q.win!=null)return `<div class="tray winning"><div>${hand(q.hand)}</div>${q.melds?.map(m=>`<div><small>${m.open?'鳴き':'暗槓'}</small>${hand(m.tiles)}</div>`).join('')||''}<div class="winningTile"><small>${q.opts?.tsumo?'ツモ':'ロン'}</small>${hand([q.win])}</div></div>`;
+ if(q.win!=null)return `<div class="tray winning" style="--n:${q.hand.length+1+(q.melds||[]).reduce((n,m)=>n+m.tiles.length,0)};--sets:${1+(q.melds?.length||0)}"><div>${hand(q.hand)}</div>${q.melds?.map(m=>`<div><small>${m.open?'鳴き':'暗槓'}</small>${hand(m.tiles)}</div>`).join('')||''}<div class="winningTile"><small>${q.opts?.tsumo?'ツモ':'ロン'}</small>${hand([q.win])}</div></div>`;
  return `<div class="tray ${q.hand.length<=4?'few':''}">${hand(q.hand)}</div>`
 }
 function choiceView(x){return Array.isArray(x)?hand(x):esc(x)}
@@ -3678,6 +3770,7 @@ function paintTiles(){
  if(!$('submitBtn'))return;
  for(let el of app.querySelectorAll('.pickTile'))el.setAttribute('aria-pressed',selected.includes(+el.dataset.t));
  $('selectedTxt').textContent=selected.length?names(selected):game.q.type==='wait'?'複数選択できます':'手牌から１枚を選択';
+ if(selected.length&&app.querySelector('.rackPick'))$('selectedTxt').insertAdjacentHTML('afterbegin','<span aria-hidden="true">'+tile(selected[0])+'</span>');
  $('submitBtn').disabled=!selected.length
 }
 function compareView(q,fb){
@@ -4180,7 +4273,7 @@ function choice(title,k,current,items,lock=false){
    if(last)order.push(last);
    let h=order.map(({t,i})=>`<button class="lcTile${last?.i===i?' lcWin':''}" aria-label="${last?.i===i?'最後の牌 ':''}${MJ.name(t)}を外す" onclick="Lab.drop('h',${i})">${draw(t)}</button>`).join('');
    const m=d.m.map(({kind,tiles},i)=>`<button class="lcMeld" aria-label="${modes[kind]} ${names(tiles)}を外す" onclick="Lab.drop('m',${i})"><small>${modes[kind]}</small><span>${tiles.map(draw).join('')}</span></button>`).join('');
-   return `<div class="lcRack">${n?`<div class="lcTiles">${h}</div>${m?`<div class="lcGroups">${m}</div>`:''}`:'<span>手牌を１枚ずつ選んでみよう<br><small>13枚で待ち、14枚で役・点数を判定</small></span>'}</div>
+   return `<div class="lcRack" style="--n:${owned(d).length};--sets:${d.m.length}">${n?`<div class="lcTiles">${h}</div>${m?`<div class="lcGroups">${m}</div>`:''}`:'<span>手牌を１枚ずつ選んでみよう<br><small>13枚で待ち、14枚で役・点数を判定</small></span>'}</div>
    <div class="lcHandline">${full?choice('最後の牌','win',d.h.at(-1),uniq(d.h).map(t=>[t,MJ.name(t)])):''}<small>${n?'上の牌を押すと外せます':'鳴いた組は下のボタンで入力'}</small></div>
    ${['indicators','ura','river'].filter(k=>d[k].length).map(k=>`<div class="lcExtra"><span>${modes[k]}</span><div class="lcTiles">${d[k].map((t,i)=>`<button class="lcTile" onclick="Lab.drop('${k}',${i})" aria-label="${MJ.name(t)}を外す">${tile(t)}</button>`).join('')}</div>${k==='river'?'':`<small>→ ${k==='ura'?'裏':''}ドラ　${names(d[k].map(t=>rules(d).dora(t)))}</small>`}</div>`).join('')}`
  }
@@ -4491,7 +4584,7 @@ const Coach=(()=>{
  const item=(v,label)=>`<div>${tile(v.t,v.red)}<p><b>${label}　${v.red?'赤':''}${MJ.name(v.t)}</b><br>${shan(v.s)}・最大${v.n}枚${r.stance==='攻め'?'':'・危険度 '+v.r}${v.ft?'（フリテン）':''}</p></div>`;
  const same=r.a.t===r.b.t&&r.a.red===r.b.red;
  return `<details class="turnRow"><summary>${r.turn}巡目　${tile(r.a.t,r.a.red)}　${r.stance}${r.reach?'・立直':''}　<b>${r.score} 点</b></summary>
- <p>${esc(r.context)}</p><div class="hand">${r.h.map((t,i)=>tile(t,r.reds.includes(i))).join('')}${r.open.map(m=>'<span>'+m.tiles.map((t,i)=>tile(t,m.red[i])).join('')+'</span>').join('')}</div>
+ <p>${esc(r.context)}</p><div class="hand turnHand" style="--n:${r.h.length+r.open.reduce((n,m)=>n+m.tiles.length,0)};--sets:${r.open.length}">${r.h.map((t,i)=>tile(t,r.reds.includes(i))).join('')}${r.open.map(m=>'<span>'+m.tiles.map((t,i)=>tile(t,m.red[i])).join('')+'</span>').join('')}</div>
  ${(r.alerts||[]).map(x=>`<small>${esc(x.name)}の現物・宣言後に通った牌</small>${hand(x.safe)}`).join('')}
  <div class="altRows">${item(r.a,same?'実打・推奨':'実打')}${same?'':item(r.b,'比較候補')}</div>
  <p>${esc(r.memo)}</p><small>${esc(r.basis)}</small></details>`
@@ -5285,6 +5378,80 @@ const chestAt=[[46,65],[46,35],[48,68]];
  }
  return {map,roam,steer,intro,top,locate,list,journal,equip,select,search,find,stopSearch,battle,isBoss,tools,forward,reaction,scored,step,ring,event,branch,flip,fill,claim,skip,clear}
 
+})();
+
+;
+/* Touch magnifier. A slide may select a tile, but never confirms a discard or removes a tile. */
+(()=>{
+ const racks='.cp-rack,.rackPick,.tray:not(.few),.lcRack,.cp-finalhand,.turnHand,.example .hand,.b-long,.option .hand:has(.t:nth-child(6))';
+ let touch=null,blockUntil=0;
+ function close(){
+   if(!touch)return;
+   touch.face?.classList.remove('underFinger');
+   touch.lens.remove();
+   touch=null;
+ }
+ function display(x){
+   const a=touch;
+   const item=a.tiles.reduce((b,t)=>Math.abs(t.x-x)<Math.abs(b.x-x)?t:b);
+   if(item.face===a.face)return;
+   a.face?.classList.remove('underFinger');
+   a.face=item.face;
+   item.face.classList.add('underFinger');
+   const copy=item.face.cloneNode(true);
+   copy.classList.remove('underFinger');
+   a.lens.replaceChildren(copy,document.createTextNode(item.face.title));
+   const top=a.y-116;
+   Object.assign(a.lens.style,{
+     left:Math.max(3,Math.min(innerWidth-73,item.x-35))+'px',
+     top:(top>=3?top:a.bottom+12)+'px'
+   });
+ }
+ document.addEventListener('pointerdown',e=>{
+   blockUntil=0;
+   close();
+   if(e.pointerType==='mouse'||!e.isPrimary||e.button!==0)return;
+   const row=e.target.closest(racks);
+   if(!row)return;
+   const tiles=Array.from(row.querySelectorAll('.t'),face=>{
+     const r=face.getBoundingClientRect();
+     return {face,x:r.left+r.width/2};
+   });
+   if(!tiles.length)return;
+   const lens=document.createElement('div'),r=row.getBoundingClientRect();
+   lens.className='tileLens';lens.setAttribute('aria-hidden','true');
+   (row.closest('dialog')||document.body).appendChild(lens);
+   touch={id:e.pointerId,row,lens,tiles,start:e.clientX,y:r.top,bottom:r.bottom,drag:false,at:performance.now()};
+   display(e.clientX);
+ },true);
+ document.addEventListener('pointermove',e=>{
+   if(!touch||touch.id!==e.pointerId)return;
+   if(!touch.row.isConnected)return close();
+   if(Math.abs(touch.start-e.clientX)>7)touch.drag=true;
+   if(touch.drag)display(e.clientX);
+ },true);
+ document.addEventListener('pointerup',e=>{
+   if(!touch||touch.id!==e.pointerId)return;
+   const a=touch,rect=a.row.getBoundingClientRect();
+   const slide=a.drag||Math.abs(a.start-e.clientX)>7;
+   if(slide)display(e.clientX);
+   const btn=a.face.closest('button');
+   close();
+   if(!slide&&performance.now()-a.at<430)return;
+   blockUntil=performance.now()+500;
+   if(!btn?.isConnected||btn.disabled||!btn.matches('.cp-rack button,.rackPick button')||
+     btn.getAttribute('aria-pressed')==='true')return;
+   if(e.clientY<rect.top-24||e.clientY>rect.bottom+24||e.clientX<rect.left||e.clientX>rect.right)return;
+   btn.click();
+ },true);
+ document.addEventListener('click',e=>{
+   if(e.detail&&performance.now()<blockUntil){
+     e.preventDefault();e.stopImmediatePropagation();
+   }
+ },true);
+ document.addEventListener('contextmenu',e=>{if(touch&&e.target.closest(racks))e.preventDefault()},true);
+ for(const name of ['pointercancel','blur','resize','scroll','pagehide'])
+   window.addEventListener(name,close,{passive:true});
 })();
 
 go("home");</script>
